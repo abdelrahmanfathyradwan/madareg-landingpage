@@ -1,11 +1,14 @@
 import mongoose, { Schema, Document, Model } from "mongoose";
 
+export type RegistrationStatus = "جديد" | "تم التواصل" | "تم التسجيل";
+
 export interface IRegistration extends Document {
   studentName: string;
   studentAge: number;
   phone: string;
   location: string;
   notes?: string;
+  status: RegistrationStatus;
   createdAt: Date;
 }
 
@@ -41,6 +44,11 @@ const RegistrationSchema = new Schema<IRegistration>({
     trim: true,
     maxlength: [500, "الملاحظات طويلة جداً"],
     default: "",
+  },
+  status: {
+    type: String,
+    enum: ["جديد", "تم التواصل", "تم التسجيل"],
+    default: "جديد",
   },
   createdAt: {
     type: Date,
